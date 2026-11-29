@@ -141,22 +141,12 @@ def hero():
          "Lukas Garrido, estudiante de Ingeniería Informática. Ciencia de datos y desarrollo.", b, texture=False)
 
 
-def pillar(name, x_label, big, unit, lines, color, extras):
-    b = glow("g", 380, 180, 220, color, .24)
-    b += f'<rect x="4" y="4" width="432" height="2" fill="{color}"/>'
-    b += text(24, 40, x_label, 12, color, "m", 'letter-spacing="2"')
-    b += (f'<text x="22" y="98" class="s" fill="{TEXT}"><tspan font-size="42" font-weight="800">{escape(big)}</tspan>'
-          f'<tspan font-size="17" fill="{MUTED}" dx="8">{escape(unit)}</tspan></text>')
-    for i, row in enumerate(lines):
-        b += text(24, 136 + i * 22, row, 13.5, "#d3d7dd")
-    save(name, 440, 212, f"{x_label}: {big} {unit}. {' '.join(lines)}", b + extras, SURFACE)
-
-
 def stack_title():
     b = glow("g", 760, 32, 260, ORANGE, .2)
     b += (f'<rect x="26" y="27" width="9" height="9" fill="{ORANGE}"/>'
           + text(48, 39, "Stack", 22, TEXT, "s", 'font-weight="700"'))
-    b += neon(440, 38, "ブレードランナー", 15, TEAL, 0, .55)
+    b += neon(290, 38, "ブレードランナー", 15, TEAL, 0, .55)
+    b += neon(560, 39, "más humano que humano", 15, MAGENTA, -2, .75)
     b += neon(790, 40, "2049", 24, ORANGE, -4, .75, True)
     save("title-stack", 880, 64, "Stack", b)
 
@@ -175,8 +165,7 @@ def stack():
         x = 200
         for item in items:
             w = len(item) * 8 + 36
-            b += (f'<rect x="{x}" y="{y}" width="{w}" height="31" rx="15.5" fill="{SURFACE}" stroke="{BORDER}"/>'
-                  f'<circle cx="{x + 15}" cy="{y + 15.5}" r="3.5" fill="{color}"/>'
+            b += (f'<circle cx="{x + 15}" cy="{y + 15.5}" r="3.5" fill="{color}"/>'
                   + text(x + 25, y + 20, item, 12.5, TEXT, "m",
                          f'textLength="{len(item) * 7.2:.0f}" lengthAdjust="spacingAndGlyphs"'))
             x += w + 10
@@ -264,12 +253,6 @@ def activity(calendar):
 def main():
     CARDS.mkdir(exist_ok=True)
     hero()
-    pillar("data", "CIENCIA DE DATOS", "Datos", "ciencia y análisis",
-           ["Análisis, visualización y aprendizaje automático", "con Python, Pandas y notebooks."], TEAL,
-           neon(320, 190, "test de referencia ✓", 14, TEAL, -4, .65) + sign(404, 24, "情報", TEAL))
-    pillar("dev", "SOFTWARE", "Desarrollo", "backend y web",
-           ["APIs con FastAPI y Laravel, sitios con Astro", "y entornos con Docker."], ORANGE,
-           neon(236, 190, "más humano que humano", 14, ORANGE, -3, .65) + unicorn(394, 148, .6, ORANGE))
     stack_title()
     stack()
 

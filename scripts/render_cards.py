@@ -126,17 +126,17 @@ def hero():
     b += ('<g class="beam"><g style="animation:sweep 2.75s linear .1s both">'
           f'<rect x="4" y="-14" width="872" height="18" fill="{AMBER}" opacity=".12"/>'
           f'<rect x="4" y="3" width="872" height="2" fill="{AMBER}" opacity=".85"/></g></g>')
-    # sombra suave bajo el texto, sobre el suelo, lejos de la figura y el vehículo
-    b += (f'<radialGradient id="shade"><stop offset=".35" stop-color="{BG}" stop-opacity=".9"/>'
+    # sombra suave bajo el texto, centrado en la imagen
+    b += (f'<radialGradient id="shade"><stop offset=".3" stop-color="{BG}" stop-opacity=".88"/>'
           f'<stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>'
-          '<ellipse cx="170" cy="340" rx="340" ry="165" fill="url(#shade)"/>')
-    heavy = 'font-weight="800" letter-spacing="-2"'
+          '<ellipse cx="440" cy="214" rx="400" ry="130" fill="url(#shade)"/>')
     b += (f'<linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{ORANGE}"/>'
           f'<stop offset="1" stop-color="{AMBER}"/></linearGradient>')
-    b += text(40, 250, "INGENIERÍA INFORMÁTICA · USM", 11, "#f6dcc0", "m shadow", 'letter-spacing="1.2"')
-    b += text(36, 312, "Lukas", 68, "#ffffff", "s shadow", heavy)
-    b += text(36, 372, "Garrido", 68, "url(#name)", "s shadow", heavy)
-    b += text(40, 399, "Ciencia de datos y desarrollo · Concepción, Chile", 13, "#f6dcc0", "s shadow")
+    middle = 'text-anchor="middle"'
+    b += text(440, 166, "INGENIERÍA INFORMÁTICA · USM", 11, "#f6dcc0", "m shadow", f'letter-spacing="1.4" {middle}')
+    b += (f'<text x="440" y="234" class="s shadow" font-size="72" font-weight="800" letter-spacing="-2" {middle}>'
+          '<tspan fill="#ffffff">Lukas </tspan><tspan fill="url(#name)">Garrido</tspan></text>')
+    b += text(440, 268, "Ciencia de datos y desarrollo · Concepción, Chile", 14, "#f6dcc0", "s shadow", middle)
     save("hero", 880, 428,
          "Lukas Garrido, estudiante de Ingeniería Informática. Ciencia de datos y desarrollo.", b, texture=False)
 
